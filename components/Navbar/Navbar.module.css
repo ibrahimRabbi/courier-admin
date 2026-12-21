@@ -1,0 +1,121 @@
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.inner {
+  display: flex;
+  align-items: center;
+  height: 66px;
+  gap: 32px;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: -0.02em;
+}
+.links {
+  display: flex;
+  gap: 28px;
+  list-style: none;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.links a {
+  padding: 6px 0;
+  transition: color 0.15s;
+}
+.links a:hover {
+  color: #7d57c1;
+}
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+.lang {
+  display: flex;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+}
+.lang button {
+  padding: 6px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+}
+.lang button[aria-pressed="true"] {
+  background: #7d57c1;
+  color: #fff;
+}
+
+
+.burger {
+  display: none;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+}
+.mobileMenu {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  padding: 12px 24px 24px;
+  box-shadow: var(--shadow);
+}
+.mobileMenu ul {
+  list-style: none;
+}
+.mobileMenu li a {
+  display: block;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  font-weight: 500;
+}
+.mobileMenu li a:hover {
+  color: #7d57c1;
+}
+.row {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+}
+.row :global(.btn) {
+  flex: 1;
+}
+
+@media (max-width: 1080px) {
+  .inner { gap: 20px; }
+  .links { gap: 18px; }
+}
+@media (max-width: 960px) {
+  .desktopNav,
+  .hideMobile { display: none; }
+  .burger { display: grid; }
+}
+@media (max-width: 520px) {
+  .inner { height: 60px; }
+}

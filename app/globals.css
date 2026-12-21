@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #fbfaf7;
+  --surface: #ffffff;
+  --ink: #15191a;
+  --muted: #555c5e;
+  --line: #e4e6e1;
+  --green: #00b96b;
+  --green-deep: #05643a;
+  --mint: #dcf7cf;
+  --on-green: #06130c;
+  --brand: #7d57c1;
+  --shadow: 0 10px 30px rgba(20, 40, 30, 0.08);
+}
+:root[data-theme="dark"] {
+  --bg: #0e1311;
+  --surface: #161d1a;
+  --ink: #f1f5f2;
+  --muted: #a3adaa;
+  --line: #27302c;
+  --green: #19d286;
+  --green-deep: #3fe29f;
+  --mint: #173d2b;
+  --on-green: #04100a;
+  --brand: #9a7bdc;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: var(--font-inter), var(--font-bengali), system-ui, -apple-system,
+      "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  button {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 3px;
+    border-radius: 8px;
+  }
+}
+
+@layer components {
+  .container {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  @media (max-width: 520px) {
+    .container {
+      padding: 0 18px;
+    }
+  }
+
+  /* Shared buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 18px;
+    border: 0;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: transform 0.15s, border-color 0.15s;
+  }
+  .btn-green {
+    background: var(--green);
+    color: var(--on-green);
+  }
+  .btn-green:hover {
+    transform: translateY(-1px);
+  }
+  .btn-outline {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+  }
+  .btn-outline:hover {
+    border-color: var(--ink);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
+/* Brand logos marquee */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.marquee-track {
+  animation: marquee 35s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+}
+
+
+
+
+/* Purple scrollbar */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--brand, #7d57c1);
+  border: 3px solid transparent;
+  background-clip: padding-box;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--brand, #7d57c1) 80%, black);
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Firefox */
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--brand, #7d57c1) transparent;
+  }
+}

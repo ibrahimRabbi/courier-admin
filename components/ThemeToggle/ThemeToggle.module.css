@@ -1,0 +1,15 @@
+.btn {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+.btn:hover {
+  background: var(--line);
+  color: var(--ink);
+}
