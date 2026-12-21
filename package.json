@@ -1,0 +1,30 @@
+{
+  "name": "modarator-panal",
+  "version": "1.0.0",
+  "description": "Next.js (Pages Router) panel with dummy data. Role-based routes: Admin (full access) and Moderator (parcels + merchant approval), matching the merchant panel's purple theme (#7c3aed / #faf5ff).",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "lucide-react": "^1.91.0",
+    "next": "^16.4.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zustand": "^5.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "autoprefixer": "^10.7.1",
+    "postcss": "^8.5.35",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2"
+  }
+}

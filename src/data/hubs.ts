@@ -1,0 +1,60 @@
+import { Hub } from '../types'
+
+export const dummyHubs: Hub[] = [
+  {
+    id: 'h1',
+    name: 'Uttara Hub',
+    location: 'Uttara Sector 4, Dhaka',
+    capacity: 150,
+    utilization: 65,
+    status: 'operational',
+  },
+  {
+    id: 'h2',
+    name: 'Mirpur Hub',
+    location: 'Mirpur, Dhaka',
+    capacity: 120,
+    utilization: 80,
+    status: 'operational',
+  },
+  {
+    id: 'h3',
+    name: 'Dhanmondi Hub',
+    location: 'Dhanmondi, Dhaka',
+    capacity: 100,
+    utilization: 45,
+    status: 'operational',
+  },
+  {
+    id: 'h4',
+    name: 'Banani Hub',
+    location: 'Banani, Dhaka',
+    capacity: 110,
+    utilization: 75,
+    status: 'operational',
+  },
+  {
+    id: 'h5',
+    name: 'Chashara Hub',
+    location: 'Chashara, Narayanganj',
+    capacity: 80,
+    utilization: 30,
+    status: 'operational',
+  },
+  {
+    id: 'h6',
+    name: 'Sonadanga Hub',
+    location: 'Sonadanga, Khulna',
+    capacity: 70,
+    utilization: 55,
+    status: 'operational',
+  },
+  {
+    id: 'h7',
+    name: 'Bashundhara Hub',
+    location: 'Bashundhara, Dhaka',
+    capacity: 90,
+    utilization: 60,
+    status: 'operational',
+  },
+]
